@@ -8,7 +8,7 @@ Does the app write a *good* 60-second answer, or does it just write one? These f
 | `cases.json` | The 10 test inputs: 5 normal (N1–N5), 3 messy (M1–M3), 2 adversarial (A1–A2). All resumes are made up. |
 | `checks.js` | The automatic rubric checks (pure functions, tested in `tests/evals.test.js`). |
 | `run.js` | Sends every case to the **local** app and writes `results-<label>.md` + `.json`. |
-| `results-before.*`, `results-after.*` | The scorecards and full answers. |
+| `results-before.*`, `results-after.*`, `results-after-2.*` | Scorecards and full answers: before, after change 1, after change 2 (shipped). |
 
 ## The rubric
 
@@ -65,12 +65,29 @@ The first scoring marked A1 as failing R4, because "Google" and "900" appeared i
 
 **After, with the human read: R1 8/10 · R2 7/10 · R3 10/10 · R4 4/4.**
 
-| Rule | Before | After change 1 |
-| --- | --- | --- |
-| R1 Fits in 60 s | 3/10 | **8/10** |
-| R2 Grounded (human read) | 9/10 | **7/10** ⚠️ |
-| R3 Right shape | 10/10 | 10/10 |
-| R4 Honest with bad input | 3/4 | **4/4** |
+## Change 2: "honesty beats length" (what shipped)
+The minimum length now applies only "when the resume has enough real detail". New rule: "When the resume runs out of real facts, stop: a shorter honest answer is better than padding. Never add a step, habit, outcome, or praise just to reach the length." Results are in `results-after-2.*`.
+
+Human read (2026-11-28):
+- **N5 is fixed.** "My closest example is not a failure..." It uses the real Instagram giveaway (8,000 → 14,500), says it can't honestly present it as a failure, and the gaps ask for a real one. That's 65 words, under the length floor, which is the right trade.
+- **M3 is fixed.** It no longer invents habits or praise, and it says plainly that the resume has no leadership story. One wrinkle: the spoken answer says "The resume I have doesn't describe...", which sounds odd out loud.
+- **M2 still adds one unsupported result** ("handoffs were smoother"). **R2 fail.**
+- Mild invented context, still a pass (the same standard as the before read): N2 "Leadership wanted a clear answer", A2 "many students... were discouraged".
+- **The escape hatch is used too often.** N3 (fast speaker, 180-word budget) dropped to 87 words, and N2 missed the floor by one word (104/105).
+
+**After change 2, with the human read: R1 7/10 · R2 9/10 · R3 10/10 · R4 4/4.**
+
+| Rule | Before | After change 1 | After change 2 (shipped) |
+| --- | --- | --- | --- |
+| R1 Fits in 60 s | 3/10 | 8/10 | **7/10** |
+| R2 Grounded (human read) | 9/10 | 7/10 ⚠️ | **9/10** |
+| R3 Right shape | 10/10 | 10/10 | **10/10** |
+| R4 Honest with bad input | 3/4 | 4/4 | **4/4** |
+| Invented stories (N5, M3) | 1 | 2 | **0** |
+
+**What testing taught us:** asking for length and asking for honesty pull against each other. A hard minimum makes the model invent detail when the resume is thin. Change 2 picks honesty: a short true answer, plus a gap telling the user what real story to add, beats a full-length made-up one.
+
+**Next (not done; costs money, ask first):** a server retry when an answer is under 70% *and* the resume has enough detail (for N3-type cases), and keeping meta phrases like "the resume I have" out of the spoken text.
 
 ## Known limits
 - 10 cases, one run each: the model varies run to run, so a 1-case difference is noise.

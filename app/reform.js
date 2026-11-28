@@ -22,7 +22,9 @@ const SECTION_SHARES = {
   PSI: [0.25, 0.45, 0.3],
 };
 const TARGET_SHARE = 0.9; // aim for 90% of the budget: full minute, with room to breathe
-const MIN_SHARE = 0.75; // the floor stated to the model (the eval rubric passes at 70%)
+// The floor stated to the model (the eval rubric passes at 70%). Change 2: it only applies when the
+// resume has enough detail, because a hard floor made thin resumes pad with invented details.
+const MIN_SHARE = 0.75;
 const MAX_GAPS = 3;
 
 const countWords = s => (String(s).trim().match(/\S+/g) || []).length;
@@ -91,9 +93,11 @@ function buildPrompt({ question, resume, method }, budget, feedback) {
     "Rules:",
     `- Structure the answer with exactly these sections, in order: ${labels.join(", ")}.`,
     `- The whole answer must be AT MOST ${budget} words in total so it can be said aloud in 60 seconds.`,
-    `- It must also be AT LEAST ${min} words: a short answer leaves the candidate silent for part of the minute.`,
+    `- When the resume has enough real detail, make it AT LEAST ${min} words: a short answer leaves the candidate silent for part of the minute.`,
     `  Target about ${target} words: ${targets.map(t => `${t.label} ~${t.words}`).join(", ")}.`,
     "  Fill the length with real detail from the resume (who, what you did, how, the result), not filler.",
+    "- Honesty beats length. When the resume runs out of real facts, stop: a shorter honest answer is better than padding.",
+    "  Never add a step, habit, outcome, or praise just to reach the length.",
     "- Use only facts that appear in the resume. Never invent employers, numbers, dates, results, or events.",
     "- If the resume has no example that fits the question (for example a failure or a conflict), do not make one up.",
     "  Build the answer from the closest real item in the resume, describe it honestly, and say in \"gaps\" what real story to add.",

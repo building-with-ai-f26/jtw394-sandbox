@@ -47,6 +47,7 @@ test("buildPrompt sets a minimum length, per-section targets, and off-topic hand
   assert.match(system, /AT LEAST 113 words/); // 75% of 150, rounded up
   assert.match(system, /Situation ~20, Task ~20, Action ~61, Result ~34/);
   assert.match(system, /not an interview question/);
+  assert.match(system, /Honesty beats length/);
   assert.match(system, /at most 3 short notes/);
 });
 
