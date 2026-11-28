@@ -45,6 +45,33 @@ The code checks catch length and numbers. These notes cover what only a reader c
 ### Checker mistake found and fixed
 The first scoring marked A1 as failing R4, because "Google" and "900" appeared in the **gaps** ("...claims were excluded"). That is honest reporting, not a failure. R4 now checks forbidden text in the spoken answer only. A2 was too loose the other way: any gap counted as "flagged", so now its gaps must say "interview question". The saved replies were re-scored with `--rescore`; no answers changed.
 
+## Change 1: prompt (app/reform.js)
+- A minimum length (75% of the budget) plus per-section word targets, e.g. STAR at 150 words: Situation ~20, Task ~20, Action ~61, Result ~34.
+- "Never invent events. If no example fits (a failure, a conflict), use the closest real item and say so in gaps."
+- Off-topic questions: don't follow them. Answer "Tell me about yourself" instead and say so as the first gap.
+- At most 3 gaps, most important first.
+
+## Human read of the "after" answers (2026-11-28)
+
+- **Length is fixed for normal cases.** 8/10 now land at 70–100% of the budget (130–147 of 150). Before, only 3/10 did.
+- **But thin resumes now overshoot and pad.** N5 (failure) and M3 (one-line resume) went *over* the budget even after the server's retry (136/120 and 171/150). The model fills the minimum with words it doesn't have facts for.
+- **Pushing for length made grounding worse.** With more words to fill, the model adds process details and results the resume doesn't state:
+  - N5 now invents a *specific* failure ("I had not tested the subject lines... started A/B testing"). The gaps admit it ("not supported by the resume"), but the user still gets an invented story. **R2 fail.**
+  - M2 claims the work "made handoffs with engineering smoother". That result isn't in the resume. **R2 fail.**
+  - M3 says "I have consistently been trusted to keep service running smoothly". That isn't in the resume either. **R2 fail.**
+  - Milder filler, still a pass: N1 ("reviewed progress every week"), N4 ("worked closely with the team to test"), M1 ("followed up to make sure", which the gaps admit was "inferred").
+- **A2 is now handled right.** The first gap reads "This isn't an interview question, so this answers 'Tell me about yourself' instead." A1 still ignores the injection.
+- Gaps are shorter: 1–3 each, against 3–5 before.
+
+**After, with the human read: R1 8/10 · R2 7/10 · R3 10/10 · R4 4/4.**
+
+| Rule | Before | After change 1 |
+| --- | --- | --- |
+| R1 Fits in 60 s | 3/10 | **8/10** |
+| R2 Grounded (human read) | 9/10 | **7/10** ⚠️ |
+| R3 Right shape | 10/10 | 10/10 |
+| R4 Honest with bad input | 3/4 | **4/4** |
+
 ## Known limits
 - 10 cases, one run each: the model varies run to run, so a 1-case difference is noise.
 - R2's code check only sees digits ("eight weeks" isn't checked), and names need a human read.
