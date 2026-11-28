@@ -2,7 +2,7 @@
 // Run with: npm test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { countWords, budgetFor, validateInput, buildPrompt, replySchema, parseReply, costUsd } = require("../app/reform");
+const { countWords, budgetFor, sectionTargets, validateInput, buildPrompt, replySchema, parseReply, costUsd } = require("../app/reform");
 
 const good = { question: "Tell me about a time you led a team.", resume: "Led a team of 4 at Acme.", wps: 2.5, method: "STAR" };
 
@@ -40,6 +40,22 @@ test("buildPrompt states the word budget, the sections, and fences the resume", 
   assert.equal(messages[0].role, "user");
   assert.match(messages[0].content, /<resume>\nLed a team of 4 at Acme\.\n<\/resume>/);
   assert.equal(buildPrompt(good, 150, "shorter please").messages.length, 2);
+});
+
+test("buildPrompt sets a minimum length, per-section targets, and off-topic handling", () => {
+  const { system } = buildPrompt(good, 150);
+  assert.match(system, /AT LEAST 113 words/); // 75% of 150, rounded up
+  assert.match(system, /Situation ~20, Task ~20, Action ~61, Result ~34/);
+  assert.match(system, /not an interview question/);
+  assert.match(system, /Honesty beats length/);
+  assert.match(system, /at most 3 short notes/);
+});
+
+test("sectionTargets add up to about 90% of the budget", () => {
+  for (const method of ["STAR", "PSI"]) {
+    const total = sectionTargets(method, 150).reduce((n, t) => n + t.words, 0);
+    assert.ok(total >= 133 && total <= 137, `${method}: ${total}`);
+  }
 });
 
 test("replySchema limits section labels to the chosen method", () => {
