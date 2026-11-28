@@ -15,6 +15,7 @@
 | `app/reform.js` | Pure logic: input checks, word budget (pace × 60), prompt + JSON schema, reply parsing, and cost from token counts (per-model price table). No network. |
 | `app/public/index.html` | The UI. Talks only to `/api/reform` and never sees the API key. |
 | `tests/reform.test.js`, `tests/ratelimit.test.js` | Deterministic `node:test` tests for `app/reform.js` and `app/ratelimit.js`. |
+| `evals/` | Build 4 output-quality evals: 10 cases, rubric checks, runner, before/after scorecards. See `evals/README.md`. |
 | `docs/` | Public GitHub Pages Product Page and the Build 1 browser-only prototypes. **Never put the app or keys here.** |
 | `.env` (gitignored) | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `DAILY_BUDGET_USD`, `PORT`, `HOST`, `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST`. See `.env.example`. |
 | `.spend.json` (gitignored) | Today's AI spend and run count, written by the server. |
@@ -37,7 +38,7 @@ Browser → `POST /api/reform` with `{question, resume, wps, method}` → server
 - **Install dependencies:** `npm install` (`node -v` must be 22+). First run: `cp .env.example .env`, then add your Anthropic key.
 - **Run locally:** `npm start` → open http://127.0.0.1:3000
 - **Run deterministic tests:** `npm test`
-- **Run model evals:** not yet (Build 4)
+- **Run model evals:** with `npm start` running, `node evals/run.js <label>` (10 real Claude calls, ~$0.003: ask first). See `evals/README.md`.
 
 ## 3. Shipping (Render)
 The live app is a Render **Web Service** (free plan) that deploys automatically from `main`.
