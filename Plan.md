@@ -32,7 +32,7 @@ Use this as a scratchpad if helpful. Publish PRD v2 and the Build 2 log on `docs
 | **Your engineering time budget** | `hrs/wk` | |
 
 ## 4. Security & Recovery Checklist
-- [ ] `.env` and API keys are excluded via `.gitignore`
-- [ ] Spending limits or alerts are configured where the provider supports them
+- [x] `.env` and API keys are excluded via `.gitignore`
+- [x] Spending limits or alerts are configured where the provider supports them ($1/day in-app cap, $8/month Anthropic Console limit)
 - [ ] Least-privilege permissions on any external data/APIs
-- [ ] Git save point for undoing a broken local change; add a cloud rollback path in Build 5
+- [ ] Git save point for undoing a broken local change; add a cloud rollback path in Build 5 (plan written on the Product Page's Build 5 log; check this off after the timed Render rollback test)
