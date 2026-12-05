@@ -5,7 +5,7 @@
 - **Builder:** Joseph Williams (`@jtw394-ship-it`)
 - **Pod:** Pod 12
 - **Product Page & Living PRD:** https://building-with-ai-f26.github.io/jtw394-sandbox/
-- **App:** runs locally through Week 4; add a cloud URL in Build 5.
+- **App:** live at https://done-in-60-seconds.onrender.com/ (Render, deploys from `main`); run locally with `npm start`.
 
 ## Start here: Build 1
 

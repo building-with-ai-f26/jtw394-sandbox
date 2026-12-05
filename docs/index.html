@@ -172,7 +172,7 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 4: live on the web, answer quality tested and improved (<a href="#evals">see the eval scorecard</a>)<br />
+        <strong>Current Status:</strong> Build 5: live on the web with launch checks done (<a href="#build-log">see the Build 5 log</a>); answer quality tested in Build 4 (<a href="#evals">see the eval scorecard</a>)<br />
         <strong>Live app:</strong> <a href="https://done-in-60-seconds.onrender.com/">done-in-60-seconds.onrender.com</a> (the first load can take up to a minute while the free server wakes up)<br />
         <strong>Build 1 prototype:</strong> <a href="prototype.html">Try the prototype</a> (runs entirely in your browser) <br />
       </p>
@@ -356,10 +356,21 @@
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
+          <li><strong>Hosting:</strong> Render Web Service (free plan) at <a href="https://done-in-60-seconds.onrender.com/">done-in-60-seconds.onrender.com</a>. It redeploys on its own from the <code>main</code> branch.</li>
+          <li><strong>No exposed keys:</strong> Searched the full Git history and both web pages for anything shaped like an Anthropic key: none found. <code>.env</code> has never been committed, and <code>.gitignore</code> blocks it. On Render, the key lives only in the dashboard's environment variables. The browser only talks to <code>/api/reform</code> and never sees the key.</li>
+          <li><strong>Spend caps:</strong> $1/day cap inside the app, plus an $8/month limit in the Anthropic Console as the real backstop. The app's daily counter resets when the free server restarts, which is why the monthly limit matters.</li>
+          <li><strong>Logs:</strong> Build logs are in the Render dashboard under <em>Events</em> (click a deploy). Runtime logs are under <em>Logs</em>; a healthy start prints <code>Done In 60 Seconds running at</code>.</li>
+          <li><strong>Rollback plan (under 2 minutes):</strong> see below. Timed test: [fill in after the timed test]</li>
           <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Cost & time this week:</strong> $0.00 so far (no Claude API calls this week; coding agent on the existing subscription) · ~1 hour so far</li>
         </ul>
+        <h4>Rollback plan</h4>
+        <ol>
+          <li><strong>Notice:</strong> the live page fails to load, answers fail, or the Render logs show errors after a deploy.</li>
+          <li><strong>Roll back (about 30 seconds):</strong> Render dashboard → the service → <em>Events</em> → find the last deploy that worked → <em>Rollback</em>. Render puts that version back live without a new build.</li>
+          <li><strong>Check:</strong> open the live URL, generate one answer, and confirm the logs show <code>Done In 60 Seconds running at</code>.</li>
+          <li><strong>Fix forward:</strong> on a branch, <code>git revert</code> the bad commit, open a pull request, and merge it after review so <code>main</code> matches what is live. If Render turned off auto-deploy after the rollback, turn it back on.</li>
+        </ol>
       </div>
     </section>
   </div>
