@@ -176,6 +176,12 @@
         <strong>Live app:</strong> <a href="https://done-in-60-seconds.onrender.com/">done-in-60-seconds.onrender.com</a> (the first load can take up to a minute while the free server wakes up)<br />
         <strong>Build 1 prototype:</strong> <a href="prototype.html">Try the prototype</a> (runs entirely in your browser) <br />
       </p>
+      <h3 id="demo-video">Demo video</h3>
+      <p>The problem, one full run of the live app, and the analytics and test evidence. <a href="demo-video.mp4">Open the video on its own page</a>.</p>
+      <video controls preload="metadata" width="600" style="max-width: 100%; height: auto;">
+        <source src="demo-video.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="demo-video.mp4">Download it here</a>.
+      </video>
       <img src="60SecsorLess Screenshot.png" alt="Screenshot of the Done In 60 Seconds local app: an interview question and pasted resume on the left, and Claude's 104-word STAR answer (about 42 seconds at 2.5 words per second, $0.0003 per run) on the right" width="600">
     </section>
 
@@ -362,7 +368,7 @@
           <li><strong>Logs:</strong> Build logs are in the Render dashboard under <em>Events</em> (click a deploy). Runtime logs are under <em>Logs</em>; a healthy start prints <code>Done In 60 Seconds running at</code>.</li>
           <li><strong>Rollback plan (under 2 minutes):</strong> see below. Timed test: ran the Render rollback twice; each took about 15 seconds to put the earlier deploy back live.</li>
           <li><strong>Unassisted user test:</strong> a working professional completed the full workflow on the live site with no help, and their session replay showed up in PostHog.</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
+          <li><strong>2-Minute Video & Final Polish:</strong> <a href="#demo-video">embedded at the top of this page</a> (<a href="demo-video.mp4">direct link</a>)</li>
           <li><strong>Cost & time this week:</strong> $0.00 so far (no Claude API calls this week; coding agent on the existing subscription) · ~1 hour so far</li>
         </ul>
         <h4>Rollback plan</h4>
