@@ -35,4 +35,4 @@ Use this as a scratchpad if helpful. Publish PRD v2 and the Build 2 log on `docs
 - [x] `.env` and API keys are excluded via `.gitignore`
 - [x] Spending limits or alerts are configured where the provider supports them ($1/day in-app cap, $8/month Anthropic Console limit)
 - [ ] Least-privilege permissions on any external data/APIs
-- [ ] Git save point for undoing a broken local change; add a cloud rollback path in Build 5 (plan written on the Product Page's Build 5 log; check this off after the timed Render rollback test)
+- [x] Git save point for undoing a broken local change; cloud rollback path added in Build 5 (Render rollback tested twice, about 15 seconds each; plan on the Product Page's Build 5 log)
